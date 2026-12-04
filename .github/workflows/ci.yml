@@ -9,7 +9,7 @@ on:
       - main
 
 jobs:
-  verify:
+  project-verification:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

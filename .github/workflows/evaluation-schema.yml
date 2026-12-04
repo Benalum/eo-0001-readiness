@@ -1,0 +1,25 @@
+name: evaluation-schema
+
+on:
+  push:
+    branches:
+      - 'metrics/*'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  evaluation-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Run evaluation schema validation
+        run: |
+          python3.14 scripts/validate_evaluations.py metrics/model-evaluations.jsonl --schema schemas/evaluation.schema.json --require-records
