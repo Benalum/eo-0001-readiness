@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["task_id", "task_type", "assignee", "model", "provider", "workspace_kind", "workspace_path", "timestamp", "outcome"],
+    "properties": {
+      "task_id": {"type": "string"},
+      "task_type": {"type": "string"},
+      "assignee": {"type": "string"},
+      "model": {"type": ["string", "null"]},
+      "provider": {"type": ["string", "null"]},
+      "workspace_kind": {"type": "string"},
+      "workspace_path": {"type": "string"},
+      "timestamp": {"type": "string"},
+      "outcome": {"type": "string"}
+    },
+    "additionalProperties": false
+  }
+}
